@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+outputs/
+*.laz
+*.las
+*.tif
+*.tiff
+*.e57
+.DS_Store

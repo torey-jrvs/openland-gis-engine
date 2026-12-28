@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://landgazzer.com/gis-ai-engine/data/task_schema.json",
+  "title": "GIS engineering task record",
+  "description": "Schema for one GIS engineering task record for Phase 1 of the GIS AI Engine roadmap. Fields: task_id, domain, platform, prompt, steps, tools_used, expected_output, validation_checks, source_url, difficulty, status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "domain",
+    "platform",
+    "prompt",
+    "steps",
+    "tools_used",
+    "expected_output",
+    "validation_checks",
+    "source_url",
+    "difficulty",
+    "status"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "Unique identifier for the task.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "domain": {
+      "type": "string",
+      "description": "GIS subject area, for example coordinate systems, point clouds, raster analysis or vector analysis.",
+      "minLength": 1
+    },
+    "platform": {
+      "type": "string",
+      "description": "Software or library the task is carried out in, for example QGIS, ArcGIS Pro, geopandas or rasterio.",
+      "minLength": 1
+    },
+    "prompt": {
+      "type": "string",
+      "description": "The task as a user would ask it.",
+      "minLength": 1
+    },
+    "steps": {
+      "type": "array",
+      "description": "Ordered steps that complete the task.",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "tools_used": {
+      "type": "array",
+      "description": "Tools, menu items, algorithms or library functions used in the steps.",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "expected_output": {
+      "type": "string",
+      "description": "What a correct result looks like: a file, a layer, a map, a number or an explanation.",
+      "minLength": 1
+    },
+    "validation_checks": {
+      "type": "array",
+      "description": "Checks that confirm the output is correct.",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_url": {
+      "type": "string",
+      "description": "URL of the source the task was taken from.",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "difficulty": {
+      "type": "string",
+      "description": "How hard the task is: easy, medium or hard.",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "description": "Review state of the record: draft, reviewed, approved or rejected.",
+      "enum": [
+        "draft",
+        "reviewed",
+        "approved",
+        "rejected"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "task_id": "gis-se-20191",
+      "domain": "basemaps",
+      "platform": "QGIS",
+      "prompt": "ArcGIS Desktop has the option of using basemaps from ArcGIS Online. Does QGIS have any such options? Add an OpenStreetMap basemap to a QGIS project.",
+      "steps": [
+        "In the QGIS Browser panel, find the XYZ Tiles entry.",
+        "Right-click XYZ Tiles and choose to add a new connection.",
+        "Name the connection OpenStreetMap and enter the tile URL https://tile.openstreetmap.org/{z}/{x}/{y}.png.",
+        "Double-click the new connection to add the tile layer to the map.",
+        "Keep the OpenStreetMap attribution on any map that uses the layer."
+      ],
+      "tools_used": [
+        "QGIS Browser panel",
+        "XYZ Tiles provider"
+      ],
+      "expected_output": "An OpenStreetMap tile layer appears in the QGIS map canvas under the project's other layers.",
+      "validation_checks": [
+        "The tile layer loads without connection errors.",
+        "The tiles line up with known features in the project, which shows the layer is placed in the right coordinate system.",
+        "The layer can be reprojected with the project, as the source answer says XYZ tile layers support reprojection."
+      ],
+      "source_url": "https://gis.stackexchange.com/questions/20191/adding-basemaps-in-qgis",
+      "difficulty": "easy",
+      "status": "draft"
+    },
+    {
+      "task_id": "usgs-3dep-10j1",
+      "domain": "lidar point clouds",
+      "platform": "QGIS",
+      "prompt": "Import and visualize lidar point cloud data from the USGS 3D Elevation Program (3DEP) in QGIS, following USGS National Map training Lesson 10j1.",
+      "steps": [
+        "Download the lesson sample data.",
+        "Review the QGIS interface and set up the interface and any needed plugins.",
+        "Import a LAS lidar point cloud tile into QGIS and explore it.",
+        "Filter and symbolize the point cloud data.",
+        "Visualize and navigate the point cloud in 3D.",
+        "Use the Elevation Profile tool on the point cloud."
+      ],
+      "tools_used": [
+        "QGIS",
+        "USGS 3DEP lidar point cloud (LAS)",
+        "QGIS point cloud filtering and symbology",
+        "QGIS 3D view",
+        "QGIS Elevation Profile tool"
+      ],
+      "expected_output": "A QGIS project showing the 3DEP LAS point cloud tile, symbolized and filtered, viewable in 3D, with an elevation profile drawn across it.",
+      "validation_checks": [
+        "The LAS tile loads in QGIS and appears in the layer list.",
+        "The point cloud covers the expected area of the sample tile.",
+        "Filtering by classification changes which points are displayed.",
+        "The 3D view shows elevation differences in the point cloud.",
+        "The elevation profile shows height along the drawn line."
+      ],
+      "source_url": "https://www.usgs.gov/media/videos/lesson-10j1-importing-and-visualizing-3dep-point-cloud-data-qgis",
+      "difficulty": "medium",
+      "status": "draft"
+    }
+  ]
+}
